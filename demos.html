@@ -70,6 +70,8 @@
           <li><span class="k">MazeBeeper</span> for the sounds and <span class="k">MazeEffects</span> for the
             effects.</li>
         </ul>
+        <p>The maze is a hedge garden: clipped hedges on sandy paths, on a terracotta terrace, with a hedgehog as the player.
+          In Roll it curls up into a ball. Everything is low poly, 6,000 to 20,000 triangles for a whole board.</p>
         <p>It also sets the camera up for the maze, giving it a plain background colour and a 40 degree field of view,
           and adds a sun if the scene has no light.</p>
         <table>
@@ -100,7 +102,7 @@
         <div class="step"><div class="step-number">3</div><div class="step-content">
           <h4>Endless or Level Pack</h4><p><strong>Endless</strong> lets you pick a grid and a difficulty from 1 to 5
           stars, then builds a new maze to that order on a background thread. <strong>Level Pack</strong> shows the
-          mode's levels as numbered buttons: grey still to do, the mode's colour solved, and gold solved on par.
+          mode's levels as numbered buttons: pale still to do, the mode's colour solved, and a star on the corner when solved on par.
           <strong>Play</strong> starts the first level you haven't solved. The demo remembers your choices for each mode
           while it runs.</p></div></div>
         <div class="step"><div class="step-number">4</div><div class="step-content">
@@ -174,13 +176,16 @@
             are.</li>
           <li><strong>Solve</strong> (or F) lets the solver play the rest from where you are. Press it again, or F or R,
             to stop.</li>
+          <li><strong>What goes with what:</strong> a key has the same shape on it as its door, and a switch the same as
+            its gates, so you never have to rely on the colours. Players differ by their hats: a beanie, a pointed hat, a
+            leaf cap and a flower.</li>
           <li><strong>Several players:</strong> in a race the turn passes after every step, and the board shows the maze
             as the player whose turn it is sees it (their keys, doors and gates). When each player has its own goal,
             Tab or 1 to 4 switches player. On Roll every roll moves everyone.</li>
           <li><strong>The view:</strong> the camera frames the board in the space the HUD leaves free. You can turn it,
             tilt it and zoom, and when zoomed in it follows the player. On a maze with floors it follows the player's
             floor and hides the floors above.</li>
-          <li><strong>The rating</strong> on the win panel is 3 pips on par, 2 a little over (up to 2 moves, or a quarter
+          <li><strong>The rating</strong> on the win panel is 3 stars on par, 2 a little over (up to 2 moves, or a quarter
             of the par on bigger mazes) and 1 beyond that. Races show who won instead.</li>
         </ul>
       </div>
@@ -231,7 +236,8 @@ game.Won += g =&gt; Debug.Log($"Solved in {g.Moves}, par {g.Par}");</code></pre>
             <code>Message</code> for short notes such as "No stairs here".</li>
           <li><strong>A HUD:</strong> add a <span class="k">MazeHud</span> and set its <code>Game</code>, or read
             <code>Moves</code>, <code>Par</code>, <code>Solved</code> and <code>Player</code> into your own UI.</li>
-          <li><strong>The look:</strong> the colours, materials and shapes are in <span class="k">DemoLook.cs</span>, and
+          <li><strong>The look:</strong> the colours and materials are in <span class="k">DemoLook.cs</span>, the hedgehog and
+            the other shapes in <span class="k">GardenMeshes.cs</span>, and
             the timing is on <span class="k">MazeGame</span> (<code>StepTime</code>, <code>RollTime</code>,
             <code>PortalTime</code>, <code>Hop</code> and <code>SolvePause</code>).</li>
           <li><strong>Without the 3D view:</strong> keep a <span class="k">MazePlay</span> and use

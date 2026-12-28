@@ -39,7 +39,7 @@
       one-way sides and portals, stack up to 8 floors joined by stairs, put up to 4 players on the board, and make
       the players roll like on ice instead of stepping. Every maze is rated 1 to 5 stars and can be saved as a
       ScriptableObject, exported as a PNG or SVG picture, or played in the included 3D demo.</p>
-    <div class="pill">Version 1.0, by Living Failure</div>
+    <div class="pill">Version 1.1, by Living Failure</div>
       </div>
 
 
@@ -203,7 +203,7 @@
         <ul>
           <li><strong>The verdict:</strong> the par in steps or rolls, whether the best solution is unique or how
             many there are, and the difficulty out of 5. A warning shows when a player can get stuck.</li>
-          <li><strong>Board:</strong> a picture of the maze with a legend, tabs for each floor, and a zoom.
+          <li><strong>Board:</strong> the maze drawn as a hedge garden with a legend, tabs for each floor, and a zoom.
             Hover a cell to see what is in it.</li>
           <li><strong>Best solution:</strong> a slider that steps through the solution, with the players moving,
             keys and gems disappearing as they're taken and gates flipping. Below it is the move list and a
@@ -386,7 +386,8 @@ game.View.FrameCamera(Camera.main, -1);           // -1 frames every floor</code
             Custom</td><td>Cuts the board to an outline. It works on every grid.</td></tr>
           <tr><td>Text</td><td><code>ShapeText</code></td><td>A to Z, 0 to 9, space, <code>- ! ? . +</code> and
             <code>&lt;3</code> for a heart</td><td>Shape Text: the word, in the built-in 5 by 7 font. Give it a wide
-            board, about 6 cells across per letter and at least 9 rows.</td></tr>
+            board: 12 cells across per letter and 14 rows draw every letter evenly, and about 9 rows is the smallest
+            that still reads well.</td></tr>
           <tr><td>Image, or Mask rows</td><td><code>ShapeMask</code></td><td>any picture, or rows of
             <code>#</code> and <code>.</code></td><td>Shape Custom: drop in any picture and choose whether its
             <strong>Dark</strong>, <strong>Light</strong> or <strong>Opaque</strong> areas are inside the maze, where
@@ -456,9 +457,11 @@ game.View.FrameCamera(Camera.main, -1);           // -1 frames every floor</code
           <tr><th>Setting</th><th>Field</th><th>Range</th><th>What it does</th></tr>
           <tr><td>Keys and doors</td><td><code>Keys</code></td><td>0 to 6</td><td>Each door locks a side on the way to
             the goal, and its key waits somewhere you can reach before that door, off the way and as far from it as
-            possible.</td></tr>
+            possible. A key and its door share a colour and a shape (a disc, square, triangle, diamond, star or
+            cross).</td></tr>
           <tr><td>Switches</td><td><code>Switches</code></td><td>0 to 4</td><td>Each switch has its own colour, and
-            landing on it flips every gate of that colour between open and shut. Its first gate is shut across the
+            landing on it flips every gate of that colour between open and shut. A switch and its gates also share a
+            shape (a heart, clover, hourglass or house). Its first gate is shut across the
             way, and the switch waits before it.</td></tr>
           <tr><td>Gates per switch</td><td><code>GatesPerSwitch</code></td><td>1 to 3</td><td>The extra gates are
             decoys off the way. Some start open, and the switch shuts them.</td></tr>
@@ -945,12 +948,12 @@ s.ShapeMask = ShapeMask.FromRows(
         <table>
           <tr><th>ExportOptions</th><th>Default</th><th>What it does</th></tr>
           <tr><td><code>Style</code></td><td>Printable</td><td>Printable (black on white with the start and goal),
-            AnswerKey (with the solution drawn in), or AsShown (colour, every gimmick, the solution and a
-            legend).</td></tr>
+            AnswerKey (with the solution drawn in), or AsShown (the demo's hedge garden in colour, with
+            every gimmick, the solution and a legend).</td></tr>
           <tr><td><code>Size</code></td><td>2048</td><td>The maze's longer side in pixels (64 to 8192).</td></tr>
           <tr><td><code>WallWidth</code></td><td>0.12</td><td>Wall thickness as a fraction of a cell (0.02 to
-            0.4).</td></tr>
-          <tr><td><code>Margin</code></td><td>0.8</td><td>The white border, in cells (0 to 4).</td></tr>
+            0.4). AsShown draws its hedges in proportion, a little thicker.</td></tr>
+          <tr><td><code>Margin</code></td><td>0.8</td><td>The border round the maze, in cells (0 to 4).</td></tr>
           <tr><td><code>Legend</code></td><td>true</td><td>AsShown: draw the legend under the maze.</td></tr>
           <tr><td><code>Floor</code></td><td>-1</td><td>Stacked boards: -1 draws every floor side by side, and 0 or more
             just that floor.</td></tr>
@@ -958,6 +961,9 @@ s.ShapeMask = ShapeMask.FromRows(
         <p><span class="k">MazeSketch</span> is the drawing model behind the pictures. <code>MazeSketch.Build(maze, play,
           focus, trails)</code> sketches a position, <code>MazeSketch.Frames(maze)</code> steps through the stored solution
           move by move, and <code>MazeSketch.Describe(maze, cell, play)</code> says what is in a cell in plain words.</p>
+        <p><span class="k">PairShapes</span> holds the shapes that show what belongs together without relying on colour:
+          <code>OfKey(key)</code> for a key and its doors, <code>OfChannel(channel)</code> for a switch and its gates,
+          <code>Outline(kind)</code> for a shape's corners and <code>Names</code> for its name.</p>
       </div>
 
       <div class="section">
@@ -1055,6 +1061,8 @@ s.ShapeMask = ShapeMask.FromRows(
             every <code>MazeMoment</code>.</td></tr>
           <tr><td><code>DemoLook</code>, <code>DemoHdrp</code></td><td>The demo's colours and materials for the active
             render pipeline, and the HDRP volume that gives it the same look.</td></tr>
+          <tr><td><code>GardenMeshes</code></td><td>The low-poly shapes made in code: the hedgehog, its hats, flowers and
+            the pair shapes. <code>Detail</code> (1 to 4) makes them rounder for close-up pictures.</td></tr>
         </table>
       </div>
 
@@ -1109,6 +1117,8 @@ s.ShapeMask = ShapeMask.FromRows(
           <li><span class="k">MazeBeeper</span> for the sounds and <span class="k">MazeEffects</span> for the
             effects.</li>
         </ul>
+        <p>The maze is a hedge garden: clipped hedges on sandy paths, on a terracotta terrace, with a hedgehog as the player.
+          In Roll it curls up into a ball. Everything is low poly, 6,000 to 20,000 triangles for a whole board.</p>
         <p>It also sets the camera up for the maze, giving it a plain background colour and a 40 degree field of view,
           and adds a sun if the scene has no light.</p>
         <table>
@@ -1139,7 +1149,7 @@ s.ShapeMask = ShapeMask.FromRows(
         <div class="step"><div class="step-number">3</div><div class="step-content">
           <h4>Endless or Level Pack</h4><p><strong>Endless</strong> lets you pick a grid and a difficulty from 1 to 5
           stars, then builds a new maze to that order on a background thread. <strong>Level Pack</strong> shows the
-          mode's levels as numbered buttons: grey still to do, the mode's colour solved, and gold solved on par.
+          mode's levels as numbered buttons: pale still to do, the mode's colour solved, and a star on the corner when solved on par.
           <strong>Play</strong> starts the first level you haven't solved. The demo remembers your choices for each mode
           while it runs.</p></div></div>
         <div class="step"><div class="step-number">4</div><div class="step-content">
@@ -1213,13 +1223,16 @@ s.ShapeMask = ShapeMask.FromRows(
             are.</li>
           <li><strong>Solve</strong> (or F) lets the solver play the rest from where you are. Press it again, or F or R,
             to stop.</li>
+          <li><strong>What goes with what:</strong> a key has the same shape on it as its door, and a switch the same as
+            its gates, so you never have to rely on the colours. Players differ by their hats: a beanie, a pointed hat, a
+            leaf cap and a flower.</li>
           <li><strong>Several players:</strong> in a race the turn passes after every step, and the board shows the maze
             as the player whose turn it is sees it (their keys, doors and gates). When each player has its own goal,
             Tab or 1 to 4 switches player. On Roll every roll moves everyone.</li>
           <li><strong>The view:</strong> the camera frames the board in the space the HUD leaves free. You can turn it,
             tilt it and zoom, and when zoomed in it follows the player. On a maze with floors it follows the player's
             floor and hides the floors above.</li>
-          <li><strong>The rating</strong> on the win panel is 3 pips on par, 2 a little over (up to 2 moves, or a quarter
+          <li><strong>The rating</strong> on the win panel is 3 stars on par, 2 a little over (up to 2 moves, or a quarter
             of the par on bigger mazes) and 1 beyond that. Races show who won instead.</li>
         </ul>
       </div>
@@ -1270,7 +1283,8 @@ game.Won += g =&gt; Debug.Log($"Solved in {g.Moves}, par {g.Par}");</code></pre>
             <code>Message</code> for short notes such as "No stairs here".</li>
           <li><strong>A HUD:</strong> add a <span class="k">MazeHud</span> and set its <code>Game</code>, or read
             <code>Moves</code>, <code>Par</code>, <code>Solved</code> and <code>Player</code> into your own UI.</li>
-          <li><strong>The look:</strong> the colours, materials and shapes are in <span class="k">DemoLook.cs</span>, and
+          <li><strong>The look:</strong> the colours and materials are in <span class="k">DemoLook.cs</span>, the hedgehog and
+            the other shapes in <span class="k">GardenMeshes.cs</span>, and
             the timing is on <span class="k">MazeGame</span> (<code>StepTime</code>, <code>RollTime</code>,
             <code>PortalTime</code>, <code>Hop</code> and <code>SolvePause</code>).</li>
           <li><strong>Without the 3D view:</strong> keep a <span class="k">MazePlay</span> and use
@@ -1383,9 +1397,9 @@ game.Won += g =&gt; Debug.Log($"Solved in {g.Moves}, par {g.Par}");</code></pre>
           <li><strong>"Shape: 4 separate pieces; joined them with 3 bridges."</strong> The shape fell apart, for example
             into the letters of a word, and was joined up. Turn off Connect pieces to keep only the largest piece
             instead.</li>
-          <li><strong>Text:</strong> give it a wide board, about 6 cells across per letter and at least 9 rows. On a Square
-            board the font's diagonal strokes only touch at their corners, so a letter like M can lose its diagonals and
-            read as H. Check the preview, and try another word or grid if it matters.</li>
+          <li><strong>Text:</strong> give it a wide board, about 6 cells across per letter and at least 9 rows. On a small
+            Square board, slanted letters such as K, V and X come out blocky, because a slanted stroke is filled in where
+            its cells only touch at a corner. More rows give a cleaner word.</li>
           <li><strong>"Nothing in this image counts as inside."</strong> Switch <strong>Inside is</strong> between Dark,
             Light and Opaque, or move the threshold slider.</li>
         </ul>
@@ -1474,7 +1488,7 @@ game.Won += g =&gt; Debug.Log($"Solved in {g.Moves}, par {g.Par}");</code></pre>
           rolling players and up to 8 floors. Then it solves each maze exactly, stamps it with its proven par and a 1 to 5
           star rating, and stores it as a ScriptableObject or exports it as a picture. A complete 3D demo, built entirely
           in code, is included.</p>
-        <p class="muted">Version 1.0, made and tested with Unity 6000.6.</p>
+        <p class="muted">Version 1.1, made and tested with Unity 6000.6.</p>
       </div>
 
       <div class="section">

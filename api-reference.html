@@ -346,12 +346,12 @@
         <table>
           <tr><th>ExportOptions</th><th>Default</th><th>What it does</th></tr>
           <tr><td><code>Style</code></td><td>Printable</td><td>Printable (black on white with the start and goal),
-            AnswerKey (with the solution drawn in), or AsShown (colour, every gimmick, the solution and a
-            legend).</td></tr>
+            AnswerKey (with the solution drawn in), or AsShown (the demo's hedge garden in colour, with
+            every gimmick, the solution and a legend).</td></tr>
           <tr><td><code>Size</code></td><td>2048</td><td>The maze's longer side in pixels (64 to 8192).</td></tr>
           <tr><td><code>WallWidth</code></td><td>0.12</td><td>Wall thickness as a fraction of a cell (0.02 to
-            0.4).</td></tr>
-          <tr><td><code>Margin</code></td><td>0.8</td><td>The white border, in cells (0 to 4).</td></tr>
+            0.4). AsShown draws its hedges in proportion, a little thicker.</td></tr>
+          <tr><td><code>Margin</code></td><td>0.8</td><td>The border round the maze, in cells (0 to 4).</td></tr>
           <tr><td><code>Legend</code></td><td>true</td><td>AsShown: draw the legend under the maze.</td></tr>
           <tr><td><code>Floor</code></td><td>-1</td><td>Stacked boards: -1 draws every floor side by side, and 0 or more
             just that floor.</td></tr>
@@ -359,6 +359,9 @@
         <p><span class="k">MazeSketch</span> is the drawing model behind the pictures. <code>MazeSketch.Build(maze, play,
           focus, trails)</code> sketches a position, <code>MazeSketch.Frames(maze)</code> steps through the stored solution
           move by move, and <code>MazeSketch.Describe(maze, cell, play)</code> says what is in a cell in plain words.</p>
+        <p><span class="k">PairShapes</span> holds the shapes that show what belongs together without relying on colour:
+          <code>OfKey(key)</code> for a key and its doors, <code>OfChannel(channel)</code> for a switch and its gates,
+          <code>Outline(kind)</code> for a shape's corners and <code>Names</code> for its name.</p>
       </div>
 
       <div class="section">
@@ -456,6 +459,8 @@
             every <code>MazeMoment</code>.</td></tr>
           <tr><td><code>DemoLook</code>, <code>DemoHdrp</code></td><td>The demo's colours and materials for the active
             render pipeline, and the HDRP volume that gives it the same look.</td></tr>
+          <tr><td><code>GardenMeshes</code></td><td>The low-poly shapes made in code: the hedgehog, its hats, flowers and
+            the pair shapes. <code>Detail</code> (1 to 4) makes them rounder for close-up pictures.</td></tr>
         </table>
       </div>
 

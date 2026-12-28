@@ -117,7 +117,7 @@ SimpleMaze/
 │  ├─ Generation/        builder, carving algorithms, holes, weave, gimmick placer
 │  ├─ Solving/           solver, difficulty
 │  ├─ Rules/             MazeRules and MazePlay: the play rules
-│  ├─ Presentation/      MazeExport (PNG and SVG), MazeSketch
+│  ├─ Presentation/      MazeExport (PNG and SVG), MazeSketch, PairShapes
 │  ├─ ScriptableObjects/ maze asset, pack, IPuzzleProvider
 │  └─ Demo/              3D view, game, HUD, hub, sounds, effects, HDRP look
 ├─ Editor/               Maze Generator window, analysis pane, inspectors, documentation menu
@@ -148,8 +148,8 @@ plus HDRP when it is installed) and `SimpleMaze.Editor`.
   and gems need the most, and a maze that runs past the budget is reported as not verified rather than guessed.
 - Plain mazes generate in milliseconds even at 64 by 64. A big board full of gimmicks takes about a second, and four
   rolling players a few seconds, on a desktop PC.
-- On Square boards the built-in font's diagonal strokes only touch at their corners, so a letter like M can lose its
-  diagonals in a word shape.
+- On a small Square board, slanted letters such as K, V and X come out blocky in a word shape, because a slanted stroke is
+  filled in where its cells only touch at a corner. More rows give a cleaner word.
 
 ## Support
 

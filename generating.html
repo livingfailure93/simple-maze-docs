@@ -126,7 +126,8 @@
             Custom</td><td>Cuts the board to an outline. It works on every grid.</td></tr>
           <tr><td>Text</td><td><code>ShapeText</code></td><td>A to Z, 0 to 9, space, <code>- ! ? . +</code> and
             <code>&lt;3</code> for a heart</td><td>Shape Text: the word, in the built-in 5 by 7 font. Give it a wide
-            board, about 6 cells across per letter and at least 9 rows.</td></tr>
+            board: 12 cells across per letter and 14 rows draw every letter evenly, and about 9 rows is the smallest
+            that still reads well.</td></tr>
           <tr><td>Image, or Mask rows</td><td><code>ShapeMask</code></td><td>any picture, or rows of
             <code>#</code> and <code>.</code></td><td>Shape Custom: drop in any picture and choose whether its
             <strong>Dark</strong>, <strong>Light</strong> or <strong>Opaque</strong> areas are inside the maze, where
@@ -196,9 +197,11 @@
           <tr><th>Setting</th><th>Field</th><th>Range</th><th>What it does</th></tr>
           <tr><td>Keys and doors</td><td><code>Keys</code></td><td>0 to 6</td><td>Each door locks a side on the way to
             the goal, and its key waits somewhere you can reach before that door, off the way and as far from it as
-            possible.</td></tr>
+            possible. A key and its door share a colour and a shape (a disc, square, triangle, diamond, star or
+            cross).</td></tr>
           <tr><td>Switches</td><td><code>Switches</code></td><td>0 to 4</td><td>Each switch has its own colour, and
-            landing on it flips every gate of that colour between open and shut. Its first gate is shut across the
+            landing on it flips every gate of that colour between open and shut. A switch and its gates also share a
+            shape (a heart, clover, hourglass or house). Its first gate is shut across the
             way, and the switch waits before it.</td></tr>
           <tr><td>Gates per switch</td><td><code>GatesPerSwitch</code></td><td>1 to 3</td><td>The extra gates are
             decoys off the way. Some start open, and the switch shuts them.</td></tr>

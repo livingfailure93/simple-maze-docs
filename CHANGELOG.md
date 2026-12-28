@@ -4,6 +4,65 @@ All notable changes to this package.
 
 ---
 
+## [1.1.0]
+
+### Changed
+
+- **A new look for the demo: a hedge garden.** The walls are clipped hedges on sandy paths, on a terracotta terrace, and
+  the player is a hedgehog. In Roll it curls up into a ball. The menus are cream panels on hedge green, and real stars
+  show the difficulty and the rating. A hedgehog is under 1,450 triangles and a whole board 6,000 to 20,000. Mazes, seeds
+  and saved level progress are unchanged.
+- **Nothing relies on colour alone.** A key has the same shape on it as its door (a disc, square, triangle, diamond, star
+  or cross), and a switch the same as its gates (a heart, clover, hourglass or house). Players wear different hats.
+- **The generator's pictures match.** The window, the inspectors, the coloured PNG and SVG exports and the demo's mode
+  cards draw the same garden with the same shapes, and the hover text names them. Printable and Answer key are still
+  black on white.
+- **The Tower card shows its floors as a stack,** big enough to see.
+- **For your code:** nothing is renamed or removed. `PairShapes` gives the shapes and their names, and
+  `MazeView3D.WallHeight` is 0.43, down from 0.55, so the hedges hide less.
+
+### Fixed
+
+- **Routes that share a path all show.** In the coloured pictures the last player's route covered the others.
+- **Each player's own goal has its colour and number in the pictures.** They were all the same red.
+- **The whole maze is in view.** In the Generate window the picture could be taller than the space for it. It now fits the
+  height too, and Zoom still enlarges it.
+- **You can always reach the next maze.** In a narrow Inspector or window a long title could push the ▶ button out of view.
+- **A message stays with its maze,** and one move reads "1 move".
+- **The demo no longer turns white in HDRP.** If its scene had been open in the editor before you pressed Play, HDRP had
+  already made the light far too bright, and the demo made it brighter still. The demo now sets the light's brightness
+  itself. Built-in and URP were never affected.
+- **A long re-roll no longer locks the editor.** Hard settings could take 20 seconds or more; the puzzle and pack
+  inspectors now show a progress bar with Cancel, and Cancel keeps the old maze. In code, `MazeAudit.Reroll` also takes a
+  CancellationToken.
+- **Verify All has a progress bar with Cancel too.**
+- **The Generate window fits its space.** The settings column was wider than the window had planned for, which could push
+  the right edge of the puzzle, with its Copy seed button, out of view.
+- **The box for a typed shape grows with it.** It showed only the first few rows of a bigger shape.
+- **Verify and Re-roll in the puzzle inspector leave the layout alone.** Their dialog or progress bar could make Unity log
+  a layout error.
+- **An M looks like an M.** In a word-shaped maze its strokes came apart and were bridged back together, so MAZE could read
+  as HAZE. M and N are now whole at every size, and the Word: MAZE preset has a bigger board that draws every letter
+  evenly. Only new mazes with an M or N in the word come out differently for the same seed.
+- **An empty custom shape says so.** The whole board was used without a word; the maze's notes now mention it.
+
+---
+
+## [1.0.1]
+
+### Fixed
+
+- **The demo no longer draws pink in URP and HDRP builds.** The demo makes its materials in code, and a build strips a
+  shader that only code uses. Before every build, Simple Maze now writes a small material,
+  `Runtime/Demo/Resources/SimpleMazeLook.mat`, with the active pipeline's lit shader, so the build keeps it. It changes
+  no project settings, and the next build writes it again if you delete it. Checked with a URP Windows build of the
+  demo scene, which drew every maze surface pink before the fix.
+- **MazeView3D no longer leaks meshes.** Each rebuild made new floor and wall meshes and never freed the old ones, because
+  Unity doesn't free a mesh made in code when its GameObject is destroyed. `Clear()` and a rebuild now free them, and so
+  does destroying the view in play mode. Measured: 30 rebuilds went from 11 to 127 meshes in memory, and now stay at 11.
+
+---
+
 ## [1.0.0]
 
 First release.
