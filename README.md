@@ -85,24 +85,25 @@ and can be cancelled. `MazeRules.Hint` gives the next move of a best way on from
 
 ## The demo
 
-One scene and one component, `MazeDemo`, which builds everything in code: no prefabs, models, textures or audio files.
+One scene and one component, `MazeDemo`, which puts everything together when you press Play: no prefabs to set up and no audio
+files. The low-poly models were made in Blender and are in `Runtime/Demo/Resources/SimpleMaze`.
 It opens on a welcome screen, then five modes:
 
 | Mode | What you play |
 |---|---|
 | **Classic** | Plain mazes on every grid. |
 | **Dungeon** | Keys and doors, switches and gates, gems, portals, traps and one-way sides. |
-| **Roll** | You slide like on ice until a wall stops you (Square and Hex). |
+| **Roll** | The ball rolls until a wall stops it (Square and Hex). |
 | **Tower** | Floors joined by spiral stairs. |
 | **Race** | Two players take turns racing to the same goal. |
 
 Each mode has **Endless** mazes built to your choice of grid and difficulty, and a **Level Pack**. The demo ships with 50
 levels. Play has undo, restart, hints, an auto-solver, a moves against par score, sounds and effects made in code, and
-a camera you can turn, tilt and zoom.
+a camera you can move, turn, tilt and zoom.
 
 Keys: arrows or WASD to move, Q E Z C for diagonals, Space for stairs, U undo, R restart, H hint, F solve, Tab next
-player, `[` and `]` or right-drag to turn the view, the mouse wheel to zoom, V to reset the view, M to mute, Esc for the
-menu.
+player, drag to move the view, `[` and `]` or right-drag to turn it, the mouse wheel to zoom, V to reset the view, M to
+mute, Esc for the menu. The card also has buttons to turn, zoom and reset the view.
 
 ---
 
@@ -119,7 +120,7 @@ SimpleMaze/
 │  ├─ Rules/             MazeRules and MazePlay: the play rules
 │  ├─ Presentation/      MazeExport (PNG and SVG), MazeSketch, PairShapes
 │  ├─ ScriptableObjects/ maze asset, pack, IPuzzleProvider
-│  └─ Demo/              3D view, game, HUD, hub, sounds, effects, HDRP look
+│  └─ Demo/              3D view, models, game, HUD, hub, sounds, effects, HDRP look
 ├─ Editor/               Maze Generator window, analysis pane, inspectors, documentation menu
 ├─ Documentation/        offline HTML docs
 ├─ Generated/            the demo's five level packs

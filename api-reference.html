@@ -346,11 +346,11 @@
         <table>
           <tr><th>ExportOptions</th><th>Default</th><th>What it does</th></tr>
           <tr><td><code>Style</code></td><td>Printable</td><td>Printable (black on white with the start and goal),
-            AnswerKey (with the solution drawn in), or AsShown (the demo's hedge garden in colour, with
+            AnswerKey (with the solution drawn in), or AsShown (the demo's stone walls and lawn in colour, with
             every gimmick, the solution and a legend).</td></tr>
           <tr><td><code>Size</code></td><td>2048</td><td>The maze's longer side in pixels (64 to 8192).</td></tr>
           <tr><td><code>WallWidth</code></td><td>0.12</td><td>Wall thickness as a fraction of a cell (0.02 to
-            0.4). AsShown draws its hedges in proportion, a little thicker.</td></tr>
+            0.4). AsShown draws its stone walls in proportion, a little thicker.</td></tr>
           <tr><td><code>Margin</code></td><td>0.8</td><td>The border round the maze, in cells (0 to 4).</td></tr>
           <tr><td><code>Legend</code></td><td>true</td><td>AsShown: draw the legend under the maze.</td></tr>
           <tr><td><code>Floor</code></td><td>-1</td><td>Stacked boards: -1 draws every floor side by side, and 0 or more
@@ -439,10 +439,11 @@
             <code>Generate(mode, settings)</code>, <code>Begin(maze)</code>, <code>NextGame()</code> and
             <code>BackToHub()</code>.</td></tr>
           <tr><td><code>MazeGame</code></td><td>Plays a maze on a <code>MazeView3D</code>: input, movement, every gimmick's
-            animation, moves against par, undo, restart, hints, auto-solve, players and races, stairs and the camera.
+            animation, moves against par, undo, restart, hints, auto-solve, players and races, stairs and the camera
+            (<code>Drag</code>, <code>Turn</code>, <code>Tilt</code>, <code>Zoom</code> and <code>ResetView</code>).
             Start a game with <code>Begin(maze)</code>, drive it with <code>Push(Vector2 screen)</code> or the keyboard,
             and listen to <code>Won</code>, <code>Cue</code>, <code>Moment</code> and <code>Message</code>.</td></tr>
-          <tr><td><code>MazeView3D</code></td><td>Builds a maze in 3D from primitives and meshes, on any grid, with no
+          <tr><td><code>MazeView3D</code></td><td>Builds a maze in 3D from the demo's models, on any grid, with no
             prefabs: <code>Build(maze)</code>, <code>CellPosition</code>, <code>StandPosition</code>,
             <code>FocusFloor</code>, <code>FrameCamera</code>, and lists of the objects it made (keys, doors, gates,
             players and so on).</td></tr>
@@ -455,12 +456,13 @@
             <code>Best</code>, <code>Record</code>, <code>Clear</code> and <code>NameOf</code>.</td></tr>
           <tr><td><code>MazeBeeper</code></td><td>Sounds made in code for every <code>MazeCue</code>, with no audio
             files.</td></tr>
-          <tr><td><code>MazeEffects</code></td><td>Small effects (sparkles, dust, confetti) from a pool of primitives, for
+          <tr><td><code>MazeEffects</code></td><td>Small effects (sparkles, dust, confetti) from a pool of small shapes, for
             every <code>MazeMoment</code>.</td></tr>
           <tr><td><code>DemoLook</code>, <code>DemoHdrp</code></td><td>The demo's colours and materials for the active
             render pipeline, and the HDRP volume that gives it the same look.</td></tr>
-          <tr><td><code>GardenMeshes</code></td><td>The low-poly shapes made in code: the hedgehog, its hats, flowers and
-            the pair shapes. <code>Detail</code> (1 to 4) makes them rounder for close-up pictures.</td></tr>
+          <tr><td><code>DemoModels</code></td><td>Loads the demo's models: <code>Ball(parent, player, size)</code> for a
+            player, <code>Piece(part, ...)</code> for one part of <code>Pieces.fbx</code> in any colour, and the wall, posts
+            and planters.</td></tr>
         </table>
       </div>
 

@@ -8,18 +8,26 @@ All notable changes to this package.
 
 ### Changed
 
-- **A new look for the demo: a hedge garden.** The walls are clipped hedges on sandy paths, on a terracotta terrace, and
-  the player is a hedgehog. In Roll it curls up into a ball. The menus are cream panels on hedge green, and real stars
-  show the difficulty and the rating. A hedgehog is under 1,450 triangles and a whole board 6,000 to 20,000. Mazes, seeds
-  and saved level progress are unchanged.
+- **A new look for the demo.** The player is a beach ball that really rolls, in a maze of cream stone walls on a lawn. The
+  menus are cream panels on green, and real stars show the difficulty and the rating. The models were made in Blender and
+  are low poly: a ball is 528 triangles, and the 50 pack levels run from about 2,300 triangles to 20,700. Mazes, seeds and
+  saved level progress are unchanged.
+- **The view is easier to move.** Drag the board to move it, and use the new buttons on the card to turn, zoom and reset.
+  The keys, the right-drag and the mouse wheel work as before.
+- **More room to roll.** The walls are thinner, and the ball goes through the middle of every opening, so it no longer cuts
+  a corner on circular mazes.
+- **Players can share a cell.** Balls that meet on one cell move apart and get a little smaller, so you see all of them.
 - **Nothing relies on colour alone.** A key has the same shape on it as its door (a disc, square, triangle, diamond, star
-  or cross), and a switch the same as its gates (a heart, clover, hourglass or house). Players wear different hats.
+  or cross), and a switch the same as its gates (a heart, clover, hourglass or house). Each player's ball has its own
+  pattern: panels, stars, dots or a swirl.
 - **The generator's pictures match.** The window, the inspectors, the coloured PNG and SVG exports and the demo's mode
-  cards draw the same garden with the same shapes, and the hover text names them. Printable and Answer key are still
-  black on white.
+  cards draw the same stone walls and lawn with the same shapes, and the hover text names them. Printable and Answer key
+  are still black on white.
 - **The Tower card shows its floors as a stack,** big enough to see.
-- **For your code:** nothing is renamed or removed. `PairShapes` gives the shapes and their names, and
-  `MazeView3D.WallHeight` is 0.43, down from 0.55, so the hedges hide less.
+- **For your code:** the generator, solver, rules and saved assets keep every name. `PairShapes` gives the shapes and their
+  names. Only the demo's drawing code changed: `DemoModels` loads the models and replaces `DemoLook.Prim`,
+  `DemoLook.GemMesh`, `DemoLook.SpikeMesh`, `DemoLook.Border` and the mesh builder's `Box` and `Facet`.
+  `MazeView3D.WallHeight` is 0.3, down from 0.55, and `WallThickness` is 0.1, down from 0.12. `MazeGame.Drag` is new.
 
 ### Fixed
 
@@ -28,6 +36,7 @@ All notable changes to this package.
 - **The whole maze is in view.** In the Generate window the picture could be taller than the space for it. It now fits the
   height too, and Zoom still enlarges it.
 - **You can always reach the next maze.** In a narrow Inspector or window a long title could push the ▶ button out of view.
+- **A long race keeps its card steady.** With four players the moves could wrap onto a second line in the middle of a race.
 - **A message stays with its maze,** and one move reads "1 move".
 - **The demo no longer turns white in HDRP.** If its scene had been open in the editor before you pressed Play, HDRP had
   already made the light far too bright, and the demo made it brighter still. The demo now sets the light's brightness

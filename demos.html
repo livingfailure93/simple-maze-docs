@@ -51,8 +51,8 @@
         <h2 id="scene">The demo scene</h2>
         <p>Open <span class="k">Assets/SimpleMaze/Scenes/SimpleMazeDemo.unity</span> and press Play. The scene holds a
           camera, a sun, and one object called <strong>Simple Maze Demo</strong> with the <span class="k">MazeDemo</span>
-          component and the five level packs assigned. Everything else, from the maze to the menus, is built in code when
-          the scene starts, so there are no prefabs, models, textures or audio files to look after.</p>
+          component and the five level packs assigned. Everything else is put together when the scene starts, from the maze to
+          the menus, so there are no prefabs to set up and no audio files.</p>
         <div class="callout info"><p>The demo reads the keyboard through the Input System package. If nothing happens
           when you press keys, set <strong>Project Settings &gt; Player &gt; Active Input Handling</strong> to
           <em>Input System Package</em> or <em>Both</em>.</p></div>
@@ -70,8 +70,13 @@
           <li><span class="k">MazeBeeper</span> for the sounds and <span class="k">MazeEffects</span> for the
             effects.</li>
         </ul>
-        <p>The maze is a hedge garden: clipped hedges on sandy paths, on a terracotta terrace, with a hedgehog as the player.
-          In Roll it curls up into a ball. Everything is low poly, 6,000 to 20,000 triangles for a whole board.</p>
+        <p>The maze stands on a lawn, with low walls of cream stone, and the player is a beach ball that really rolls. The
+          models were made in Blender and are in <span class="k">Runtime/Demo/Resources/SimpleMaze</span>. Everything is low
+          poly: a ball is 528 triangles, and the 50 levels in the packs run from about 2,300 triangles to 20,700, with half
+          of them under 6,800.</p>
+        <div class="callout info"><p>Unity puts everything in a Resources folder into your build. If your game doesn't use
+          the demo, delete the <span class="k">Runtime/Demo</span> and <span class="k">Scenes</span> folders. The generator
+          doesn't need them.</p></div>
         <p>It also sets the camera up for the maze, giving it a plain background colour and a 40 degree field of view,
           and adds a sun if the scene has no light.</p>
         <table>
@@ -177,13 +182,15 @@
           <li><strong>Solve</strong> (or F) lets the solver play the rest from where you are. Press it again, or F or R,
             to stop.</li>
           <li><strong>What goes with what:</strong> a key has the same shape on it as its door, and a switch the same as
-            its gates, so you never have to rely on the colours. Players differ by their hats: a beanie, a pointed hat, a
-            leaf cap and a flower.</li>
+            its gates, so you never have to rely on the colours. Each player's ball has its own pattern:
+            panels, stars, dots or a swirl.</li>
           <li><strong>Several players:</strong> in a race the turn passes after every step, and the board shows the maze
             as the player whose turn it is sees it (their keys, doors and gates). When each player has its own goal,
             Tab or 1 to 4 switches player. On Roll every roll moves everyone.</li>
-          <li><strong>The view:</strong> the camera frames the board in the space the HUD leaves free. You can turn it,
-            tilt it and zoom, and when zoomed in it follows the player. On a maze with floors it follows the player's
+          <li><strong>The view:</strong> the camera frames the board in the space the HUD leaves free. Drag the board to
+            move it, and drag with the right mouse button to turn and tilt it. The card has buttons to turn, zoom and reset
+            the view. When zoomed in, the camera follows the player, and after you drag the view away the next move brings
+            the player back. On a maze with floors it follows the player's
             floor and hides the floors above.</li>
           <li><strong>The rating</strong> on the win panel is 3 stars on par, 2 a little over (up to 2 moves, or a quarter
             of the par on bigger mazes) and 1 beyond that. Races show who won instead.</li>
@@ -196,8 +203,8 @@
           walking doesn't sound robotic), a bump, a roll, the stairs, a key, a gem, the goal opening, a door, a switch
           with its gates, a portal, spikes, a "no way" buzz, a hint, undo and restart, the win, and a button blip.
           <strong>M</strong> mutes it.</p>
-        <p><span class="k">MazeEffects</span> adds small effects made of a pool of tiny shapes: sparkles for a key or a
-          gem in its colour, a gold ring when the goal opens, dust at a bump, a purple swirl at both ends of a portal,
+        <p><span class="k">MazeEffects</span> adds small effects made from a pool of tiny shapes: sparkles for a key or a
+          gem in its colour, a gold ring when the goal opens, dust at a bump, a swirl at both ends of a portal,
           sparks off spikes, and confetti for the win. Nothing is created or destroyed while you play, and because the
           effects use the demo's ordinary materials, they look the same in every render pipeline.</p>
       </div>
@@ -229,16 +236,17 @@ game.Won += g =&gt; Debug.Log($"Solved in {g.Moves}, par {g.Par}");</code></pre>
             call <code>Push(Vector2 screen)</code> with the direction on screen, and <code>Undo()</code>,
             <code>Restart()</code>, <code>ShowHint()</code>, <code>StartAutoSolve()</code> and
             <code>TakeStairs(way)</code> for the rest.</li>
-          <li><strong>The camera</strong> is yours unless you turn on <code>CameraControls</code>. Only
-            <code>FollowFloor</code> moves it, on mazes with floors.</li>
+          <li><strong>The camera</strong> is yours unless you turn on <code>CameraControls</code>. Without it, only
+            <code>FollowFloor</code> moves the camera, on mazes with floors. With it, <code>Drag</code>, <code>Turn</code>,
+            <code>Tilt</code>, <code>Zoom</code> and <code>ResetView</code> move the view from your own buttons.</li>
           <li><strong>Events:</strong> <code>Won</code> fires once when the game is won, <code>Cue</code> for every moment
             worth a sound, <code>Moment</code> for the same moments with a position and colour for effects, and
             <code>Message</code> for short notes such as "No stairs here".</li>
           <li><strong>A HUD:</strong> add a <span class="k">MazeHud</span> and set its <code>Game</code>, or read
             <code>Moves</code>, <code>Par</code>, <code>Solved</code> and <code>Player</code> into your own UI.</li>
-          <li><strong>The look:</strong> the colours and materials are in <span class="k">DemoLook.cs</span>, the hedgehog and
-            the other shapes in <span class="k">GardenMeshes.cs</span>, and
-            the timing is on <span class="k">MazeGame</span> (<code>StepTime</code>, <code>RollTime</code>,
+          <li><strong>The look:</strong> the colours and materials are in <span class="k">DemoLook.cs</span>, and the
+            models are loaded in <span class="k">DemoModels.cs</span>. To use your own player, change
+            <code>DemoModels.Ball</code>. The timing is on <span class="k">MazeGame</span> (<code>StepTime</code>, <code>RollTime</code>,
             <code>PortalTime</code>, <code>Hop</code> and <code>SolvePause</code>).</li>
           <li><strong>Without the 3D view:</strong> keep a <span class="k">MazePlay</span> and use
             <span class="k">MazeRules</span> directly, as in the <a href="quick-start.html#own">Quick Start</a>.</li>
