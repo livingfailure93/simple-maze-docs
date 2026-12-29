@@ -12,6 +12,8 @@ All notable changes to this package.
   menus are cream panels on green, and real stars show the difficulty and the rating. The models were made in Blender and
   are low poly: a ball is 528 triangles, and the 50 pack levels run from about 2,300 triangles to 20,700. Mazes, seeds and
   saved level progress are unchanged.
+- **Every model is a prefab too.** There are 46 in `Prefabs`, in every colour and pattern the demo uses. Their materials
+  switch to your render pipeline on their own. The demo doesn't depend on them.
 - **The view is easier to move.** Drag the board to move it, and use the new buttons on the card to turn, zoom and reset.
   The keys, the right-drag and the mouse wheel work as before.
 - **More room to roll.** The walls are thinner, and the ball goes through the middle of every opening, so it no longer cuts

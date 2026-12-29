@@ -85,8 +85,9 @@ and can be cancelled. `MazeRules.Hint` gives the next move of a best way on from
 
 ## The demo
 
-One scene and one component, `MazeDemo`, which puts everything together when you press Play: no prefabs to set up and no audio
-files. The low-poly models were made in Blender and are in `Runtime/Demo/Resources/SimpleMaze`.
+One scene and one component, `MazeDemo`, which puts everything together when you press Play: nothing to set up and no audio
+files. The low-poly models were made in Blender and are in `Runtime/Demo/Resources/SimpleMaze`. Each one is also a
+prefab, in every colour, in `Prefabs`.
 It opens on a welcome screen, then five modes:
 
 | Mode | What you play |
@@ -124,6 +125,8 @@ SimpleMaze/
 ├─ Editor/               Maze Generator window, analysis pane, inspectors, documentation menu
 ├─ Documentation/        offline HTML docs
 ├─ Generated/            the demo's five level packs
+├─ Prefabs/              every model as a prefab, in every colour
+├─ Materials/            the prefabs' materials, for any render pipeline
 └─ Scenes/               the demo scene
 ```
 

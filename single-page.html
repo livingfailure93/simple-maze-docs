@@ -1103,7 +1103,7 @@ s.ShapeMask = ShapeMask.FromRows(
         <p>Open <span class="k">Assets/SimpleMaze/Scenes/SimpleMazeDemo.unity</span> and press Play. The scene holds a
           camera, a sun, and one object called <strong>Simple Maze Demo</strong> with the <span class="k">MazeDemo</span>
           component and the five level packs assigned. Everything else is put together when the scene starts, from the maze to
-          the menus, so there are no prefabs to set up and no audio files.</p>
+          the menus, so there is nothing to set up, and there are no audio files.</p>
         <div class="callout info"><p>The demo reads the keyboard through the Input System package. If nothing happens
           when you press keys, set <strong>Project Settings &gt; Player &gt; Active Input Handling</strong> to
           <em>Input System Package</em> or <em>Both</em>.</p></div>
@@ -1126,8 +1126,9 @@ s.ShapeMask = ShapeMask.FromRows(
           poly: a ball is 528 triangles, and the 50 levels in the packs run from about 2,300 triangles to 20,700, with half
           of them under 6,800.</p>
         <div class="callout info"><p>Unity puts everything in a Resources folder into your build. If your game doesn't use
-          the demo, delete the <span class="k">Runtime/Demo</span> and <span class="k">Scenes</span> folders. The generator
-          doesn't need them.</p></div>
+          the demo, delete the <span class="k">Runtime/Demo</span>, <span class="k">Scenes</span>, <span class="k">Prefabs</span>
+          and <span class="k">Materials</span> folders. The generator doesn't need them. The prefabs use the models in
+          <span class="k">Runtime/Demo</span>, so keep that folder if you use the prefabs.</p></div>
         <p>It also sets the camera up for the maze, giving it a plain background colour and a 40 degree field of view,
           and adds a sun if the scene has no light.</p>
         <table>
@@ -1269,6 +1270,24 @@ s.ShapeMask = ShapeMask.FromRows(
           adds a global volume with a fixed exposure, no tone mapping or bloom, and a gradient sky in the demo's colours,
           clears the camera to the demo's background colour, and sets the sun in lux. That code only compiles when the
           HDRP package is installed.</p>
+      </div>
+
+      <div class="section">
+        <h2 id="demos-prefabs">The prefabs</h2>
+        <p>Every model is also a prefab in <span class="k">Assets/SimpleMaze/Prefabs</span>, in every colour and pattern
+          the demo uses: 46 of them, with their materials in <span class="k">Assets/SimpleMaze/Materials</span>. Drag them
+          into a scene of your own to decorate a level or to build a view of your own.</p>
+        <ul>
+          <li><strong>Balls:</strong> the four balls, and the ring and marker that show whose turn it is.</li>
+          <li><strong>Goals, Keys and Doors, Switches and Gates:</strong> one for each player, key and switch colour.</li>
+          <li><strong>Pieces:</strong> the gem, trap, portal, one-way sign, stairs, hint arrow and the two effect bits.</li>
+          <li><strong>Walls:</strong> the wall, its two posts, the tunnel mouth and the planter.</li>
+        </ul>
+        <p>One cell is 1 unit wide. The balls, doors, gates, walls, posts and planter have a simple collider. The
+          materials switch to your render pipeline's lit shader on their own, and a material you gave another shader is
+          left alone.</p>
+        <p>The demo doesn't need the prefabs: it builds each maze from the same models in code, and stretches the walls to
+          fit. So changing a prefab doesn't change the demo.</p>
       </div>
 
       <div class="section">
@@ -1513,6 +1532,7 @@ game.Won += g =&gt; Debug.Log($"Solved in {g.Moves}, par {g.Par}");</code></pre>
             menu.</td></tr>
           <tr><td><code>Scenes</code></td><td>The demo scene.</td></tr>
           <tr><td><code>Generated</code></td><td>The demo's five level packs.</td></tr>
+          <tr><td><code>Prefabs</code>, <code>Materials</code></td><td>Every model as a prefab, in every colour, with materials for any render pipeline.</td></tr>
           <tr><td><code>Documentation</code></td><td>These pages, which open offline from <strong>Window &gt; Living
             Failure &gt; Simple Maze &gt; Documentation</strong>.</td></tr>
         </table>
@@ -1532,7 +1552,7 @@ game.Won += g =&gt; Debug.Log($"Solved in {g.Moves}, par {g.Par}");</code></pre>
           <li><strong>One set of rules.</strong> The generator, the solver and the play rules your game uses all move
             players the same way, so your game and the par always agree.</li>
           <li><strong>No bloat.</strong> The core has no package dependencies, and the demo and the editor tools live in
-            their own assemblies. The demo needs no prefabs or audio files, and its models are small and low poly.</li>
+            their own assemblies. The demo has no audio files, and its models are small and low poly.</li>
         </ul>
       </div>
 
